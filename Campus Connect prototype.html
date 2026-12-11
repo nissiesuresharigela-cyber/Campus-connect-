@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Connect prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f3;--sf:#fff;--ink:#14231d;--mut:#5d6e66;--line:#d3dcd7;--ac:#1f5c4a;--on:#fff;--chip:#e2ebe6;--brick:#a8402e;--ok:#1f7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a16;--sf:#18251f;--ink:#e8f1ec;--mut:#9db3a8;--line:#2b3d35;--ac:#7fcaae;--on:#0f1a16;--chip:#243830;--brick:#ee8f7c;--ok:#7fd1a0}}
+:root[data-theme="dark"]{--bg:#0f1a16;--sf:#18251f;--ink:#e8f1ec;--mut:#9db3a8;--line:#2b3d35;--ac:#7fcaae;--on:#0f1a16;--chip:#243830;--brick:#ee8f7c;--ok:#7fd1a0}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.45 Roboto,system-ui,sans-serif;padding-bottom:84px}
+.w{max-width:480px;margin:0 auto;padding:16px}
+h1{font:300 28px/1.1 Raleway,system-ui,sans-serif;margin:8px 0 4px}
+h2{font:500 14px/1.2 Raleway,system-ui,sans-serif;color:var(--mut);margin:20px 0 8px}
+.sub{color:var(--mut);margin:0 0 14px}
+.m{color:var(--mut);font-size:13px}
+#q{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink)}
+#sr{position:relative}
+#sr .box{position:absolute;left:0;right:0;top:6px;background:var(--sf);border:1px solid var(--line);border-radius:12px;z-index:5;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.hit{display:flex;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.hit:last-child{border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.chip,.btn{font:inherit;border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:999px;padding:6px 13px;white-space:nowrap;cursor:pointer}
+.btn{border-radius:10px;padding:9px 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.btn.d{border-color:var(--brick);color:var(--brick)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.card .t{font-weight:500}
+.tag{display:inline-block;border-radius:6px;background:var(--chip);padding:1px 7px;font-size:12px;margin-right:6px}
+.tag.y{background:var(--ac);color:var(--on)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.live{background:var(--sf);border:1px solid var(--brick);border-left-width:4px;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sf);color:var(--ink)}
+label.l{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+svg.map{width:100%;height:auto;background:var(--sf);border:1px solid var(--line);border-radius:12px}
+.big{display:flex;align-items:baseline;gap:8px;margin:12px 0 4px}.big b{font:300 38px/1 Raleway,sans-serif}
+ol{padding-left:20px;margin:8px 0}ol li{margin-bottom:4px}
+.sw{width:46px;height:28px;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--ac)}.sw[aria-checked=true]::after{transform:translateX(18px)}
+.sos{width:100%;padding:18px;font:500 17px Roboto,sans-serif;border:0;border-radius:14px;background:var(--brick);color:#fff;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:2px}
+nav button{flex:1;max-width:96px;border:0;background:none;color:var(--mut);font:500 13px Roboto,sans-serif;padding:10px 0;border-radius:10px;cursor:pointer}
+nav button[aria-current=page]{background:var(--chip);color:var(--ink)}
+#toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:456px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;transform:translateY(-140%);transition:transform .25s;z-index:20}
+#toast.on{transform:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w"><div id="sr"><input id="q" type="search" placeholder="Search buildings, services, events" aria-label="Search"><div id="res"></div></div><div id="app"></div></div>
+<div id="toast" role="status"></div>
+<nav id="nav"></nav>
+<script>
+var now=new Date();
+function D(d,h){return new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,0,Math.round(h*60));}
+function tm(d){return d.toLocaleDateString([],{weekday:'short'})+' '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}
+var N={SC:['Student Center',180,150],LIB:['Library',100,110],SCI:['Science Hall',260,90],HALE:['Hale Hall',70,200],CAR:['Career Center',275,200],WELL:['Wellness Center',180,258],ENG:['Engineering',305,48],MAP:['Maple Residence',50,60],Q1:['Library Walk',140,130],Q2:['East Walk',220,120],Q3:['South Quad',180,205]};
+var B=['SC','LIB','SCI','HALE','CAR','WELL','ENG','MAP'];
+var E=[['MAP','LIB'],['LIB','Q1'],['Q1','SC'],['SC','Q2'],['Q2','SCI'],['SCI','ENG'],['SC','Q3'],['Q3','WELL'],['Q3','CAR'],['Q3','HALE',{s:1}],['HALE','LIB',{w:1}],['HALE','WELL'],['Q2','CAR']].map(function(e){var a=N[e[0]],b=N[e[1]];return {a:e[0],b:e[1],s:e[2]&&e[2].s,w:e[2]&&e[2].w,m:Math.round(Math.hypot(a[1]-b[1],a[2]-b[2])*2.2)};});
+function route(f,t,step,skip){var d={},p={},u={},k;Object.keys(N).forEach(function(n){d[n]=1e9});d[f]=0;
+ while(1){k=null;Object.keys(d).forEach(function(n){if(!u[n]&&d[n]<1e9&&(k===null||d[n]<d[k]))k=n});if(k===null||k===t)break;u[k]=1;
+  E.forEach(function(e,i){if(e.w||(step&&e.s)||i===skip)return;var o=e.a===k?e.b:e.b===k?e.a:null;if(o&&d[k]+e.m<d[o]){d[o]=d[k]+e.m;p[o]={n:k,e:e};}});}
+ if(d[t]>=1e9)return null;var path=[t],es=[],c=t;while(c!==f){es.unshift(p[c].e);c=p[c].n;path.unshift(c);}return {path:path,es:es,m:d[t]};}
+function mins(m){return Math.max(1,Math.round(m/80));}
+var SV=[{id:'tut',n:'Peer Tutoring Hub',c:'Tutoring',at:'LIB',o:9,x:21},{id:'wri',n:'Writing Center',c:'Tutoring',at:'LIB',o:10,x:20},{id:'cou',n:'Counseling & Wellness',c:'Mental health',at:'WELL',o:9,x:17},{id:'car',n:'Resume drop-in',c:'Career',at:'CAR',o:10,x:16},{id:'fin',n:'Financial Aid Office',c:'Financial aid',at:'HALE',o:9,x:16}];
+var SLOTS=[D(1,10),D(1,14.5),D(2,11)];
+var EV=[{id:'e1',n:'Involvement Fair',d:D(0,16),at:'SC',g:['clubs','social']},{id:'e2',n:'Robotics Club build night',d:D(1,19),at:'ENG',g:['tech']},{id:'e3',n:'Jazz Ensemble fall concert',d:D(2,20),at:'SC',g:['arts']},{id:'e4',n:'Resume Review Night',d:D(1,17),at:'CAR',g:['career']},{id:'e5',n:'Undergrad Research Symposium',d:D(3,13),at:'SCI',g:['science']},{id:'e6',n:'Sunrise yoga',d:D(1,8),at:'WELL',g:['wellness']},{id:'e7',n:'Trail hike club',d:D(4,9),at:'MAP',g:['outdoors']}];
+var MAJ={'Biology':['science'],'Computer Science':['tech'],'History':['arts','clubs'],'Music':['arts']};
+var INT=['tech','science','arts','career','wellness','clubs','outdoors'];
+var S={tab:'map',from:'SC',to:null,svc:'all',onlyOpen:false,open:null,book:{},rsvp:{},major:'Computer Science',int:['tech','career'],step:false,share:{},sos:0};
+try{var sv=JSON.parse(localStorage.getItem('cc')||'null');if(sv)Object.keys(sv).forEach(function(k){S[k]=sv[k]});}catch(e){}
+function save(){try{localStorage.setItem('cc',JSON.stringify({book:S.book,rsvp:S.rsvp,major:S.major,int:S.int,step:S.step,share:S.share}));}catch(e){}}
+function mine(g){var want=S.int.concat(MAJ[S.major]||[]);return g.some(function(x){return want.indexOf(x)>-1});}
+function isOpen(s){var h=now.getHours()+now.getMinutes()/60;return h>=s.o&&h<s.x;}
+function hr(h){return (h%12||12)+(h<12||h===24?' AM':' PM');}
+var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(function(){t.className='';},3200);}
+function svgMap(r,alt){var s='<svg class="map" viewBox="0 0 360 290" role="img" aria-label="Campus map">';
+ E.forEach(function(e){var a=N[e.a],b=N[e.b];s+='<line x1="'+a[1]+'" y1="'+a[2]+'" x2="'+b[1]+'" y2="'+b[2]+'" stroke="'+(e.w?'var(--brick)':'var(--line)')+'" stroke-width="'+(e.w?3:5)+'" stroke-dasharray="'+(e.w?'4 4':'')+'" stroke-linecap="round"/>';
+  if(e.w)s+='<text x="'+((a[1]+b[1])/2-4)+'" y="'+((a[2]+b[2])/2+4)+'" font-size="13" fill="var(--brick)">⚠</text>';});
+ function pl(x,c,w,da){if(!x)return;s+='<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+da+'" points="'+x.path.map(function(n){return N[n][1]+','+N[n][2]}).join(' ')+'"/>';}
+ pl(alt,'var(--mut)',3,'2 6');pl(r,'var(--ac)',5,'');
+ Object.keys(N).forEach(function(k){var n=N[k],b=B.indexOf(k)>-1;
+  if(!b){s+='<circle cx="'+n[1]+'" cy="'+n[2]+'" r="3" fill="var(--line)"/>';return;}
+  var hot=k===S.to,st=k===S.from;
+  s+='<g data-a="pick" data-k="'+k+'" style="cursor:pointer"><rect x="'+(n[1]-30)+'" y="'+(n[2]-12)+'" width="60" height="24" rx="6" fill="'+(hot?'var(--ac)':'var(--chip)')+'" stroke="'+(st?'var(--ink)':'var(--line)')+'" stroke-width="'+(st?2:1)+'"/><text x="'+n[1]+'" y="'+(n[2]+4)+'" font-size="9.5" text-anchor="middle" fill="'+(hot?'var(--on)':'var(--ink)')+'">'+n[0].replace(' Residence','').replace(' Center',' Ctr.')+'</text></g>';});
+ return s+'</svg>';}
+function vMap(){var h='<h1>Get around</h1><p class="sub">Routes start from the spot you pick below.</p><div class="sel"><div><label class="l" for="f">Start</label><select id="f" data-c="from">'+B.map(function(k){return '<option value="'+k+'"'+(S.from===k?' selected':'')+'>'+N[k][0]+'</option>'}).join('')+'</select></div><div><label class="l" for="t">Destination</label><select id="t" data-c="to"><option value="">Choose…</option>'+B.map(function(k){return '<option value="'+k+'"'+(S.to===k?' selected':'')+'>'+N[k][0]+'</option>'}).join('')+'</select></div></div>';
+ h+='<div class="row" style="margin-bottom:8px"><span>Step-free routes only</span><button class="sw" role="switch" aria-label="Step-free routes only" aria-checked="'+S.step+'" data-a="step"></button></div>';
+ var r=S.to&&S.to!==S.from?route(S.from,S.to,S.step):null,alt=null;
+ if(r){var bi=null;r.es.forEach(function(e){var i=E.indexOf(e),x=route(S.from,S.to,S.step,i);if(x&&(!bi||x.m<bi.m))bi=x;});alt=bi;}
+ h+=svgMap(r,alt)+'<div class="live"><b>Live update:</b> the Library–Hale walkway is closed for repairs until Friday. Routes avoid it.</div>';
+ if(S.to===S.from)h+='<p class="m">You’re already there. Pick another destination.</p>';
+ else if(S.to&&!r)h+='<p class="m">No route found with these settings.</p>';
+ else if(r){h+='<div class="card"><div class="big"><b>'+mins(r.m)+'</b><span>min walk · '+r.m+' m</span></div><div class="m">'+N[S.from][0]+' to '+N[S.to][0]+(S.step?' · step-free':'')+'</div><ol>';
+  r.es.forEach(function(e,i){h+='<li>Walk to '+N[r.path[i+1]][0]+(e.s?' <span class="tag">stairs</span>':'')+'</li>';});h+='</ol>';
+  if(alt&&alt.m!==r.m)h+='<div class="m">Alternative (dotted): '+mins(alt.m)+' min, '+(alt.m-r.m)+' m longer.</div>';
+  else if(!alt)h+='<div class="m">This is the only open route.</div>';
+  h+='</div>';}
+ else h+='<p class="m">Tap a building on the map or choose a destination.</p>';return h;}
+function vSvc(){var cats=['all','Tutoring','Mental health','Career','Financial aid'];
+ var h='<h1>Resources</h1><p class="sub">Find support and book it without a phone call.</p><div class="chips">'+cats.map(function(c){return '<button class="chip" data-a="cat" data-k="'+c+'" aria-pressed="'+(S.svc===c)+'">'+(c==='all'?'All':c)+'</button>'}).join('')+'<button class="chip" data-a="onlyopen" aria-pressed="'+S.onlyOpen+'">Open now</button></div>';
+ var l=SV.filter(function(s){return (S.svc==='all'||s.c===S.svc)&&(!S.onlyOpen||isOpen(s))});
+ if(!l.length)h+='<div class="card m">Nothing open right now. Clear “Open now” to see all services.</div>';
+ l.forEach(function(s){var b=S.book[s.id];h+='<div class="card"><div class="row"><div><div class="t">'+s.n+'</div><div class="m"><span class="tag">'+s.c+'</span>'+N[s.at][0]+'</div></div><span class="m" style="color:'+(isOpen(s)?'var(--ok)':'var(--mut)')+'">'+(isOpen(s)?'Open now':'Closed')+'</span></div><div class="m" style="margin-top:6px">Hours: '+hr(s.o)+' to '+hr(s.x)+'</div>';
+  if(b)h+='<div style="margin-top:8px"><span class="tag y">Booked</span>'+tm(new Date(b))+'</div><div class="acts"><button class="btn" data-a="cancel" data-k="'+s.id+'">Cancel booking</button><button class="btn" data-a="go" data-k="'+s.at+'">Directions</button></div>';
+  else if(S.open===s.id)h+='<div class="m" style="margin-top:10px">Pick a time</div><div class="acts">'+SLOTS.map(function(x,i){return '<button class="btn" data-a="slot" data-k="'+s.id+'" data-i="'+i+'">'+tm(x)+'</button>'}).join('')+'</div>';
+  else h+='<div class="acts"><button class="btn p" data-a="book" data-k="'+s.id+'">Book appointment</button><button class="btn" data-a="go" data-k="'+s.at+'">Directions</button></div>';
+  h+='</div>';});return h;}
+function vEv(){var l=EV.slice().sort(function(a,b){return (mine(b.g)-mine(a.g))||(a.d-b.d)});
+ var h='<h1>Events</h1><p class="sub">Ranked for a '+S.major+' student into '+(S.int.join(', ')||'everything')+'. Change this in Me.</p>';
+ l.forEach(function(e){var on=S.rsvp[e.id];h+='<div class="card"><div class="row"><div class="t">'+e.n+'</div>'+(mine(e.g)?'<span class="tag y">For you</span>':'')+'</div><div class="m">'+tm(e.d)+' · '+N[e.at][0]+'</div><div class="acts"><button class="btn'+(on?'':' p')+'" data-a="rsvp" data-k="'+e.id+'">'+(on?'Going · cancel RSVP':'RSVP')+'</button><button class="btn" data-a="go" data-k="'+e.at+'">Directions</button></div>'+(on?'<div class="m" style="margin-top:8px">Reminder set for 1 hour before.</div>':'')+'</div>';});return h;}
+function vSafe(){var C=[['pri','Priya (roommate)'],['mom','Mom']],on=C.filter(function(c){return S.share[c[0]]});
+ var h='<h1>Safety</h1><p class="sub">Works with limited connectivity.</p><button class="sos" data-a="sos">Call campus security</button>'+(S.sos?'<div class="live" style="border-color:var(--ok)">Prototype: this would dial Campus Security at the number saved on your device. Tap again to dismiss.</div>':'');
+ h+='<h2>Share my location</h2><div class="card">';
+ C.forEach(function(c){h+='<div class="row" style="align-items:center;margin-bottom:8px"><span>'+c[1]+'</span><button class="sw" role="switch" aria-label="Share with '+c[1]+'" aria-checked="'+(!!S.share[c[0]])+'" data-a="share" data-k="'+c[0]+'"></button></div>';});
+ h+='<div class="m">'+(on.length?'Sharing live location with '+on.map(function(c){return c[1].split(' ')[0]}).join(' and ')+'.':'Not sharing. Turn on a contact to start.')+'</div></div><h2>Campus alerts</h2>';
+ h+='<div class="card"><div class="t">Library–Hale walkway closed</div><div class="m">Repairs until Friday. Step-free detour via Wellness Center.</div></div><div class="card"><div class="t">Evening shuttle running late</div><div class="m">About 10 minutes behind from the Student Center.</div></div>';return h;}
+function vMe(){return '<h1>Me</h1><p class="sub">The more you share, the better the recommendations.</p><label class="l" for="mj">Major</label><select id="mj" data-c="major">'+Object.keys(MAJ).map(function(k){return '<option'+(S.major===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select><h2>Interests</h2><div class="chips" style="flex-wrap:wrap">'+INT.map(function(k){return '<button class="chip" data-a="int" data-k="'+k+'" aria-pressed="'+(S.int.indexOf(k)>-1)+'">'+k+'</button>'}).join('')+'</div><h2>Accessibility</h2><div class="card row" style="align-items:center"><span>Always prefer step-free routes</span><button class="sw" role="switch" aria-label="Prefer step-free routes" aria-checked="'+S.step+'" data-a="step"></button></div>';}
+function render(){document.getElementById('app').innerHTML={map:vMap,svc:vSvc,ev:vEv,safe:vSafe,me:vMe}[S.tab]();
+ document.getElementById('nav').innerHTML=[['map','Map'],['svc','Services'],['ev','Events'],['safe','Safety'],['me','Me']].map(function(t){return '<button data-a="tab" data-k="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>';}).join('');}
+var IDX=function(){var a=[];B.forEach(function(k){a.push({n:N[k][0],t:'Place',f:function(){S.to=k;S.tab='map'}})});SV.forEach(function(s){a.push({n:s.n,t:'Service',f:function(){S.tab='svc';S.svc='all';S.open=s.id}})});EV.forEach(function(e){a.push({n:e.n,t:'Event',f:function(){S.tab='ev'}})});return a;}();
+document.getElementById('q').addEventListener('input',function(e){var v=e.target.value.trim().toLowerCase(),r=document.getElementById('res');
+ if(!v){r.innerHTML='';return;}var h=IDX.map(function(x,i){return {x:x,i:i}}).filter(function(o){return o.x.n.toLowerCase().indexOf(v)>-1}).slice(0,6);
+ r.innerHTML='<div class="box">'+(h.length?h.map(function(o){return '<button class="hit" data-a="hit" data-k="'+o.i+'"><span>'+o.x.n+'</span><span class="m">'+o.x.t+'</span></button>'}).join(''):'<div class="hit m">No matches. Try “library” or “tutoring”.</div>')+'</div>';});
+document.addEventListener('change',function(e){var c=e.target.dataset.c;if(!c)return;S[c]=e.target.value||null;save();render();});
+document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a]');if(!el)return;var a=el.dataset.a,k=el.dataset.k;
+ if(a==='hit'){IDX[+k].f();document.getElementById('q').value='';document.getElementById('res').innerHTML='';}
+ else if(a==='tab'){S.tab=k;window.scrollTo(0,0);}
+ else if(a==='pick'){S.to=k;}
+ else if(a==='go'){S.to=k;S.tab='map';window.scrollTo(0,0);}
+ else if(a==='step'){S.step=!S.step;}
+ else if(a==='cat'){S.svc=k;}
+ else if(a==='onlyopen'){S.onlyOpen=!S.onlyOpen;}
+ else if(a==='book'){S.open=k;}
+ else if(a==='slot'){S.book[k]=SLOTS[+el.dataset.i].toISOString();S.open=null;toast('Booked: '+tm(SLOTS[+el.dataset.i]));}
+ else if(a==='cancel'){delete S.book[k];toast('Booking cancelled');}
+ else if(a==='rsvp'){if(S.rsvp[k]){delete S.rsvp[k];toast('RSVP cancelled');}else{S.rsvp[k]=1;toast('You’re going. Reminder set.');}}
+ else if(a==='share'){S.share[k]=!S.share[k];}
+ else if(a==='sos'){S.sos=S.sos?0:1;}
+ else if(a==='int'){var i=S.int.indexOf(k);if(i>-1)S.int.splice(i,1);else S.int.push(k);}
+ save();render();});
+render();
+</script>
+</body>
+</html>
